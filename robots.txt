@@ -1,4 +1,0 @@
-User-agent: *
-Disallow:
-
-Sitemap: https://mebibite.me/sitemap.xml
