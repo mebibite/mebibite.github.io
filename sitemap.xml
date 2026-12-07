@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://mebibite.net/article/a-notebook-calculator-for-neovim/</loc>
+    <lastmod>2026-12-05T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://mebibite.net/article/</loc>
+    <lastmod>2026-12-05T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://mebibite.net/</loc>
+    <lastmod>2026-12-05T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://mebibite.net/tags/productivity/</loc>
+    <lastmod>2026-12-05T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://mebibite.net/tags/project/</loc>
+    <lastmod>2026-12-05T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://mebibite.net/tags/</loc>
+    <lastmod>2026-12-05T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://mebibite.net/article/syncing-kobo-highlights-to-markdown/</loc>
+    <lastmod>2026-10-16T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://mebibite.net/projects/</loc>
+  </url><url>
+    <loc>https://mebibite.net/whoami/</loc>
+  </url>
+</urlset>

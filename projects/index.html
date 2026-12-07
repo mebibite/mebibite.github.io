@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    
+    <meta name="color-scheme" content="light dark">
+    <script>
+        (function () {
+            var theme;
+            try { theme = localStorage.getItem('theme'); } catch (e) {}
+            if (!theme) theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            var root = document.documentElement;
+            if (theme === 'dark') root.classList.add('dark-theme');
+            root.style.colorScheme = theme;
+        })();
+    </script>
+
+    
+    
+    
+    
+    <title>mebibite | Projects</title>
+
+    
+    
+    
+    
+    <meta name="description" content="Tomas Beaujean (mebibite) — security researcher.">
+
+    
+    <link rel="canonical" href="https://mebibite.net/projects/">
+
+    
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+    
+    
+    <meta name="author" content="Tomas Beaujean">
+    
+    
+    
+
+    
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<meta property="og:site_name" content="mebibite" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Projects" />
+<meta property="og:description" content="Tomas Beaujean (mebibite) — security researcher." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://mebibite.net/projects/" />
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<meta name="twitter:card" content="summary_large_image" />
+
+<meta name="twitter:site" content="@mebibite" />
+<meta name="twitter:creator" content="@mebibite" />
+
+<meta name="twitter:title" content="Projects" />
+<meta name="twitter:description" content="Tomas Beaujean (mebibite) — security researcher." />
+
+
+
+    
+    
+    
+    <link rel="alternate" type="application/rss+xml" href="https://mebibite.net/article/index.xml" title="mebibite">
+    
+
+    
+    
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/style.css">
+    <link rel="stylesheet" type="text/css" href="/css/syntax.css">
+
+    
+    
+
+    
+    
+
+</head>
+<body>
+
+
+
+
+<nav style="padding: 1.5rem 0 0; margin-bottom: 1.5rem;">
+    <div style="max-width: 90ch; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 1.5rem 1rem;">
+        <a href="https://mebibite.net/" style="display: inline-flex; align-items: center; gap: 0.5rem; border-bottom: none; text-decoration: none; line-height: 1;">
+            
+            
+            <span style="font-family: var(--font-heading); font-weight: 600; font-size: 18px; color: var(--text-primary); line-height: 1;">mebibite</span>
+        </a>
+        <ul style="display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; align-items: center;">
+            
+                <li style="margin: 0;">
+                    <a href="/article/" style="border-bottom: none; font-family: var(--font-body); font-size: 0.9rem; color: var(--text-primary);">articles</a>
+                </li>
+            
+                <li style="margin: 0;">
+                    <a href="/projects/" style="border-bottom: none; font-family: var(--font-body); font-size: 0.9rem; color: var(--text-primary); color: var(--accent); font-weight: 700; border-bottom: 2px solid var(--accent); padding-bottom: 2px;">projects</a>
+                </li>
+            
+                <li style="margin: 0;">
+                    <a href="/whoami/" style="border-bottom: none; font-family: var(--font-body); font-size: 0.9rem; color: var(--text-primary);">whoami</a>
+                </li>
+            
+        </ul>
+    </div>
+    <hr style="border: none; border-top: 1px solid var(--border); margin: 0 auto; max-width: 90ch;">
+</nav>
+
+<div id="content">
+<style>
+    .intro img {
+        display: block;
+        margin-bottom: 2rem;
+    }
+</style>
+<article class="note">
+    
+    <div class="note-content">
+        <p>Things I&rsquo;ve created, contributed to, or helped bring into the world.</p>
+<h2 id="software"id="software"
+>Software<button 
+    type="button" 
+    class="anchor" 
+    data-title="Copy link to clipboard" 
+    aria-label="Copy link to clipboard"
+    onclick="navigator.clipboard.writeText(location.origin + location.pathname + '#software');
+    const toast = document.createElement('div');
+    toast.className = 'toast-notification';
+    toast.textContent = '✓ Link copied';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.classList.add('show'), 10);
+    setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 2000);"
+>
+    <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 96 960 960" width="1em">
+        <path d="M450 776H280q-83 0-141.5-58.5T80 576q0-83 58.5-141.5T280 376h170v60H280q-58.333 0-99.167 40.765-40.833 40.764-40.833 99Q140 634 180.833 675q40.834 41 99.167 41h170v60ZM325 606v-60h310v60H325Zm185 170v-60h170q58.333 0 99.167-40.765 40.833-40.764 40.833-99Q820 518 779.167 477 738.333 436 680 436H510v-60h170q83 0 141.5 58.5T880 576q0 83-58.5 141.5T680 776H510Z"/>
+    </svg>
+</button>
+</h2><p><strong><a href="https://github.com/mebibite/numara.nvim" target="_blank">numara.nvim</a></strong> — A notepad calculator for Neovim, with live answers beside your sums in calculation files and Markdown. <a href="/article/a-notebook-calculator-for-neovim/">Read article</a>.</p>
+<p><strong><a href="https://github.com/adrinjalali/aur-cooldown" target="_blank">aur-cooldown</a></strong> — A cooldown for AUR upgrades, install packages only after they&rsquo;ve survived a week in the wild.</p>
+<p><strong><a href="https://codeberg.org/mebibite/kobo2md" target="_blank">kobo2md</a></strong> — Turn your Kobo e-reader highlights and notes into Markdown files. <a href="/article/syncing-kobo-highlights-to-markdown/">Read article</a>.</p>
+<h2 id="publications"id="publications"
+>Publications<button 
+    type="button" 
+    class="anchor" 
+    data-title="Copy link to clipboard" 
+    aria-label="Copy link to clipboard"
+    onclick="navigator.clipboard.writeText(location.origin + location.pathname + '#publications');
+    const toast = document.createElement('div');
+    toast.className = 'toast-notification';
+    toast.textContent = '✓ Link copied';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.classList.add('show'), 10);
+    setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 2000);"
+>
+    <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 96 960 960" width="1em">
+        <path d="M450 776H280q-83 0-141.5-58.5T80 576q0-83 58.5-141.5T280 376h170v60H280q-58.333 0-99.167 40.765-40.833 40.764-40.833 99Q140 634 180.833 675q40.834 41 99.167 41h170v60ZM325 606v-60h310v60H325Zm185 170v-60h170q58.333 0 99.167-40.765 40.833-40.764 40.833-99Q820 518 779.167 477 738.333 436 680 436H510v-60h170q83 0 141.5 58.5T880 576q0 83-58.5 141.5T680 776H510Z"/>
+    </svg>
+</button>
+</h2><ul>
+<li>Sevenans I. en Beaujean T., <em>Recyclarchief</em>, AARS, Antwerpen 2026.</li>
+<li>Farrelly G. en Dreier C., red., <em>Self-Institution Directory. A Terminology Audit</em>, Set Margins’ publications, Brussel/Berlijn 2025 (contributor).</li>
+<li>Sevenans I. en Beaujean T., <em>Hyperacademisering</em>, AARS, Ekeren 2024.</li>
+<li>Sevenans I., red., <em>Kennis als Kunst</em>, AARS, Antwerpen 2023 (contributor).</li>
+<li>Sevenans I. en Beaujean T., <em>Ik denk dat we best niets publiceren</em>, AARS, Antwerpen 2021.</li>
+<li>Beaujean T., <em>The Making of Artists. An Anthropological Analysis</em>, AARS, Antwerpen 2020.</li>
+<li>Beaujean T. en Sevenans I., <em>My real passion is teaching but I create Art on the side to pay the bills</em>, AARS, Antwerpen 2020.</li>
+<li>Beaujean T. en Sevenans I., <em>How to Open an Art Gallery</em>, AARS, Antwerpen 2018-2019.</li>
+<li>Beaujean T. en Sevenans I., <em>How to Build an Art Collection</em>, AARS, Antwerpen 2018-2019.</li>
+<li>Beaujean T. en Sevenans I., <em>How to Become an Art Teacher</em>, AARS, Antwerpen 2018-2019.</li>
+<li>Van Meenen V., Beaujean T. en Sevenans I., <em>Artist Mo(u)vements. From 29/06/2018 14:07:22 until 29/06/2018 14:09:38</em>, AARS, Antwerpen 2018-2019.</li>
+</ul>
+
+    </div>
+</article>
+
+        </div><script type="text/javascript" src="/js/jquery.min.js"></script>
+<script src="/js/isotope.pkgd.min.js"></script>
+<script src="/js/dark.js"></script>
+<script src="/js/lightbox.js"></script>
+<script src="/js/isotope.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Productivity on mebibite</title>
+		<link>https://mebibite.net/tags/productivity/</link>
+		<description>Recent content in Productivity on mebibite</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+			<copyright>Tomas Beaujean</copyright>
+		
+		
+			<lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://mebibite.net/tags/productivity/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>A Notebook Calculator for Neovim</title>
+				<link>https://mebibite.net/article/a-notebook-calculator-for-neovim/</link>
+				<pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://mebibite.net/article/a-notebook-calculator-for-neovim/</guid>
+				<description>&lt;p&gt;A notepad calculator allows you to write expressions in something close to natural language (&lt;code&gt;flight = $420&lt;/code&gt;, &lt;code&gt;3 * €95&lt;/code&gt;, &lt;code&gt;total in EUR&lt;/code&gt;) and the answers appear alongside, updating as you type. &lt;a href=&#34;https://github.com/bornova/numara-calculator&#34; target=&#34;_blank&#34;&gt;Numara&lt;/a&gt;, by Timur Atalay, is a good free example of the form. What it does not do is live inside a text editor, and for anyone who already keeps their notes, numbers and planning in Neovim, leaving the editor to do arithmetic is a constant friction.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Syncing Kobo Highlights to Markdown</title>
+				<link>https://mebibite.net/article/syncing-kobo-highlights-to-markdown/</link>
+				<pubDate>Fri, 16 Oct 2026 00:00:00 +0000</pubDate>
+				<guid>https://mebibite.net/article/syncing-kobo-highlights-to-markdown/</guid>
+				<description>&lt;p&gt;&lt;a href=&#34;https://codeberg.org/mebibite/kobo2md&#34; target=&#34;_blank&#34;&gt;kobo2md&lt;/a&gt; turns the highlights and notes on your Kobo into Markdown files, one file per highlight. It&amp;rsquo;s free, open source, and runs on Linux, macOS and Windows.&lt;/p&gt;&#xA;&lt;h2 id=&#34;why-i-built-it&#34;id=&#34;why-i-built-it&#34;&#xA;&gt;Why I Built It&lt;button &#xA;    type=&#34;button&#34; &#xA;    class=&#34;anchor&#34; &#xA;    data-title=&#34;Copy link to clipboard&#34; &#xA;    aria-label=&#34;Copy link to clipboard&#34;&#xA;    onclick=&#34;navigator.clipboard.writeText(location.origin + location.pathname + &#39;#why-i-built-it&#39;);&#xA;    const toast = document.createElement(&#39;div&#39;);&#xA;    toast.className = &#39;toast-notification&#39;;&#xA;    toast.textContent = &#39;✓ Link copied&#39;;&#xA;    document.body.appendChild(toast);&#xA;    setTimeout(() =&gt; toast.classList.add(&#39;show&#39;), 10);&#xA;    setTimeout(() =&gt; { toast.classList.remove(&#39;show&#39;); setTimeout(() =&gt; toast.remove(), 300); }, 2000);&#34;&#xA;&gt;&#xA;    &lt;svg xmlns=&#34;http://www.w3.org/2000/svg&#34; height=&#34;1em&#34; viewBox=&#34;0 96 960 960&#34; width=&#34;1em&#34;&gt;&#xA;        &lt;path d=&#34;M450 776H280q-83 0-141.5-58.5T80 576q0-83 58.5-141.5T280 376h170v60H280q-58.333 0-99.167 40.765-40.833 40.764-40.833 99Q140 634 180.833 675q40.834 41 99.167 41h170v60ZM325 606v-60h310v60H325Zm185 170v-60h170q58.333 0 99.167-40.765 40.833-40.764 40.833-99Q820 518 779.167 477 738.333 436 680 436H510v-60h170q83 0 141.5 58.5T880 576q0 83-58.5 141.5T680 776H510Z&#34;/&gt;&#xA;    &lt;/svg&gt;&#xA;&lt;/button&gt;&#xA;&lt;/h2&gt;&lt;p&gt;I read a lot, and my Kobo fills up with highlights: the ideas I want to revisit and act on.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

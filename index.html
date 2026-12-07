@@ -1,14 +1,31 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<title>Redirecting to mebibite.net</title>
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://mebibite.net/">
-<script>location.replace("https://mebibite.net" + location.pathname + location.search + location.hash);</script>
-<meta http-equiv="refresh" content="0; url=https://mebibite.net/">
+    <meta charset="utf-8">
+    <title>mebibite</title>
+    <link rel="canonical" href="https://mebibite.net/whoami/">
+    <meta name="robots" content="noindex">
+    <link rel="alternate" type="application/rss+xml" href="https://mebibite.net/article/index.xml" title="mebibite">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        (function () {
+            var theme;
+            try { theme = localStorage.getItem('theme'); } catch (e) {}
+            if (!theme) theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            if (theme === 'dark') document.documentElement.classList.add('dark-theme');
+            document.documentElement.style.colorScheme = theme;
+            window.location.replace("/whoami/" + window.location.hash);
+        })();
+    </script>
+    <meta http-equiv="refresh" content="0; url=/whoami/">
+    <style>
+        html { background: #fafafa; color: #2e3440; }
+        html.dark-theme { background: #1e1e1e; color: #d8dee9; }
+        a { color: inherit; }
+    </style>
+	<meta name="generator" content="Hugo 0.171.0">
 </head>
 <body>
-<p>This site has moved to <a href="https://mebibite.net/">mebibite.net</a>.</p>
+    <noscript><a href="/whoami/">Continue to /whoami/</a></noscript>
 </body>
 </html>

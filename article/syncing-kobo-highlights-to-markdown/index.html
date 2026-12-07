@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    
+    <meta name="color-scheme" content="light dark">
+    <script>
+        (function () {
+            var theme;
+            try { theme = localStorage.getItem('theme'); } catch (e) {}
+            if (!theme) theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            var root = document.documentElement;
+            if (theme === 'dark') root.classList.add('dark-theme');
+            root.style.colorScheme = theme;
+        })();
+    </script>
+
+    
+    
+    
+    
+    <title>mebibite | Syncing Kobo Highlights to Markdown</title>
+
+    
+    
+    
+    
+    <meta name="description" content="kobo2md is a free, open-source tool that turns the highlights on your Kobo e-reader into Markdown files, one file per highlight. It runs on Linux, macOS and Windows.">
+
+    
+    <link rel="canonical" href="https://mebibite.net/article/syncing-kobo-highlights-to-markdown/">
+
+    
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+    
+    
+    <meta name="author" content="Tomas Beaujean">
+    
+    
+    
+        
+    <meta name="keywords" content="productivity, project">
+        
+    
+
+    
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<meta property="og:site_name" content="mebibite" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Syncing Kobo Highlights to Markdown" />
+<meta property="og:description" content="kobo2md is a free, open-source tool that turns the highlights on your Kobo e-reader into Markdown files, one file per highlight. It runs on Linux, macOS and Windows." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://mebibite.net/article/syncing-kobo-highlights-to-markdown/" />
+
+<meta property="og:image" content="https://mebibite.net/images/article/syncing-kobo-highlights-to-markdown/kobo-libra-colour.jpg" />
+<meta property="og:image:alt" content="Tomas Beaujean" />
+
+
+  <meta property="article:published_time" content="2026-10-16T00:00:00Z" />
+  <meta property="article:modified_time" content="2026-10-16T00:00:00Z" />
+  <meta property="article:author" content="Tomas Beaujean" />
+  <meta property="article:tag" content="productivity" /><meta property="article:tag" content="project" />
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<meta name="twitter:card" content="summary_large_image" />
+
+<meta name="twitter:site" content="@mebibite" />
+<meta name="twitter:creator" content="@mebibite" />
+
+<meta name="twitter:title" content="Syncing Kobo Highlights to Markdown" />
+<meta name="twitter:description" content="kobo2md is a free, open-source tool that turns the highlights on your Kobo e-reader into Markdown files, one file per highlight. It runs on Linux, macOS and Windows." />
+
+<meta name="twitter:image" content="https://mebibite.net/images/article/syncing-kobo-highlights-to-markdown/kobo-libra-colour.jpg" />
+<meta name="twitter:image:alt" content="Tomas Beaujean" />
+
+
+
+    
+    
+    
+    <link rel="alternate" type="application/rss+xml" href="https://mebibite.net/article/index.xml" title="mebibite">
+    
+
+    
+    
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/style.css">
+    <link rel="stylesheet" type="text/css" href="/css/syntax.css">
+
+    
+    
+
+    
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https:\/\/mebibite.net\/article\/syncing-kobo-highlights-to-markdown\/"
+      },
+      "headline": "Syncing Kobo Highlights to Markdown",
+      "description": "kobo2md is a free, open-source tool that turns the highlights on your Kobo e-reader into Markdown files, one file per highlight. It runs on Linux, macOS and Windows."
+      ,"datePublished": "2026-10-16T00:00:00Z"
+      ,"dateModified": "2026-10-16T00:00:00Z"
+      ,
+      "author": {
+        "@type": "Person",
+        "name": "Tomas Beaujean"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Tomas Beaujean"
+      }
+      
+      ,"keywords": ["productivity", "project"]
+    }
+    </script>
+    
+
+</head>
+<body>
+
+
+
+
+<nav style="padding: 1.5rem 0 0; margin-bottom: 1.5rem;">
+    <div style="max-width: 90ch; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 1.5rem 1rem;">
+        <a href="https://mebibite.net/" style="display: inline-flex; align-items: center; gap: 0.5rem; border-bottom: none; text-decoration: none; line-height: 1;">
+            
+            
+            <span style="font-family: var(--font-heading); font-weight: 600; font-size: 18px; color: var(--text-primary); line-height: 1;">mebibite</span>
+        </a>
+        <ul style="display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; align-items: center;">
+            
+                <li style="margin: 0;">
+                    <a href="/article/" style="border-bottom: none; font-family: var(--font-body); font-size: 0.9rem; color: var(--text-primary); color: var(--accent); font-weight: 700; border-bottom: 2px solid var(--accent); padding-bottom: 2px;">articles</a>
+                </li>
+            
+                <li style="margin: 0;">
+                    <a href="/projects/" style="border-bottom: none; font-family: var(--font-body); font-size: 0.9rem; color: var(--text-primary);">projects</a>
+                </li>
+            
+                <li style="margin: 0;">
+                    <a href="/whoami/" style="border-bottom: none; font-family: var(--font-body); font-size: 0.9rem; color: var(--text-primary);">whoami</a>
+                </li>
+            
+        </ul>
+    </div>
+    <hr style="border: none; border-top: 1px solid var(--border); margin: 0 auto; max-width: 90ch;">
+</nav>
+
+<div id="content">
+<article class="note"><header class="note-header">
+        
+        <h1 class="note-title">Syncing Kobo Highlights to Markdown</h1>
+
+        
+
+        <div class="note-meta-bar">
+            
+            
+            <span class="note-dates">
+                Oct 16, 2026
+                
+            </span>
+            
+            
+            <span class="note-reading-time">· 4 min read</span>
+            
+        </div>
+
+        
+        <div class="note-tags">
+            
+            <a href="/tags/productivity/" class="note-tag">productivity</a>
+            
+            <a href="/tags/project/" class="note-tag">project</a>
+            
+        </div>
+        
+    </header>
+    <figure class="note-hero">
+        <img src="/images/article/syncing-kobo-highlights-to-markdown/kobo-libra-colour.jpg" alt="A woman holding a Kobo Libra Colour e-reader">
+    </figure>
+    <div class="note-content">
+        <p><a href="https://codeberg.org/mebibite/kobo2md" target="_blank">kobo2md</a> turns the highlights and notes on your Kobo into Markdown files, one file per highlight. It&rsquo;s free, open source, and runs on Linux, macOS and Windows.</p>
+<h2 id="why-i-built-it"id="why-i-built-it"
+>Why I Built It<button 
+    type="button" 
+    class="anchor" 
+    data-title="Copy link to clipboard" 
+    aria-label="Copy link to clipboard"
+    onclick="navigator.clipboard.writeText(location.origin + location.pathname + '#why-i-built-it');
+    const toast = document.createElement('div');
+    toast.className = 'toast-notification';
+    toast.textContent = '✓ Link copied';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.classList.add('show'), 10);
+    setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 2000);"
+>
+    <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 96 960 960" width="1em">
+        <path d="M450 776H280q-83 0-141.5-58.5T80 576q0-83 58.5-141.5T280 376h170v60H280q-58.333 0-99.167 40.765-40.833 40.764-40.833 99Q140 634 180.833 675q40.834 41 99.167 41h170v60ZM325 606v-60h310v60H325Zm185 170v-60h170q58.333 0 99.167-40.765 40.833-40.764 40.833-99Q820 518 779.167 477 738.333 436 680 436H510v-60h170q83 0 141.5 58.5T880 576q0 83-58.5 141.5T680 776H510Z"/>
+    </svg>
+</button>
+</h2><p>I read a lot, and my Kobo fills up with highlights: the ideas I want to revisit and act on.</p>
+<p>I keep my notes as plain-text Markdown, organised with <a href="https://www.kobo.com/us/en/ebook/the-para-method-2" target="_blank">Tiago Forte’s PARA method</a>. Markdown files belong to me, open in any editor, and will still be readable decades from now, whether I open them in vi, vim or nvim.</p>
+<p>Getting highlights from my Kobo into those notes meant copying them by hand after every book. It was tedious, and the more I read, the bigger the backlog grew. The ideas I cared about most were stuck on my e-reader instead of in my <a href="https://www.kobo.com/us/en/ebook/building-a-second-brain-2" target="_blank">second brain</a> (Tiago Forte’s term for a system that organises your ideas and information).</p>
+<p>I couldn’t find an existing tool that did this the way I wanted, so I wrote one, built to fit that system:</p>
+<ul>
+<li><strong>One note per highlight</strong>, so each idea can be moved, linked and reused on its own.</li>
+<li><strong>Readable note names</strong>: <code>&lt;Book&gt; - &lt;first words of the highlight&gt;.md</code>, valid on Linux, macOS and Windows.</li>
+<li><strong>Authors as <code>[[wiki-links]]</code></strong>, so editors that support them link each highlight to a note about its author.</li>
+<li><strong>Your own tags</strong>, added with <code>--tag</code> (repeat it for several), so new highlights land where your system expects them.</li>
+</ul>
+<p>I point it at my Inbox folder, so new highlights wait there until I sort them with PARA.</p>
+<h2 id="what-you-get"id="what-you-get"
+>What You Get<button 
+    type="button" 
+    class="anchor" 
+    data-title="Copy link to clipboard" 
+    aria-label="Copy link to clipboard"
+    onclick="navigator.clipboard.writeText(location.origin + location.pathname + '#what-you-get');
+    const toast = document.createElement('div');
+    toast.className = 'toast-notification';
+    toast.textContent = '✓ Link copied';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.classList.add('show'), 10);
+    setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 2000);"
+>
+    <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 96 960 960" width="1em">
+        <path d="M450 776H280q-83 0-141.5-58.5T80 576q0-83 58.5-141.5T280 376h170v60H280q-58.333 0-99.167 40.765-40.833 40.764-40.833 99Q140 634 180.833 675q40.834 41 99.167 41h170v60ZM325 606v-60h310v60H325Zm185 170v-60h170q58.333 0 99.167-40.765 40.833-40.764 40.833-99Q820 518 779.167 477 738.333 436 680 436H510v-60h170q83 0 141.5 58.5T880 576q0 83-58.5 141.5T680 776H510Z"/>
+    </svg>
+</button>
+</h2><p>Connect your Kobo and run one command:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-console" data-lang="console"><span class="line"><span class="cl"><span class="gp">$</span> kobo2md --output ~/notes/inbox
+</span></span><span class="line"><span class="cl"><span class="go">✓ /home/you/notes/inbox/Atomic Habits - You do not rise to the level of your goals. You fall to.md
+</span></span></span><span class="line"><span class="cl"><span class="go">1 note(s) from 1 book(s) on N418180000001.
+</span></span></span></code></pre></div><p>Each highlight becomes an ordinary Markdown file, with YAML front matter that any editor or notes app can read:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-markdown" data-lang="markdown"><span class="line"><span class="cl"><span class="nn">---</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;Atomic Habits&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">author</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="s2">&#34;[[James Clear]]&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l">note</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">highlighted</span><span class="p">:</span><span class="w"> </span><span class="ld">2026-09-28</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">created</span><span class="p">:</span><span class="w"> </span><span class="ld">2026-10-07</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">kobo_id</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;6f1c…&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">tags</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="s2">&#34;kobo&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nn">---</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">&gt; </span><span class="ge">You do not rise to the level of your goals. You fall to the level of your systems.
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Design the system, not the goal.
+</span></span></code></pre></div><p>The notes you type on your Kobo come along too, below the highlight, and <code>type</code> tells you which is which: <code>highlight</code> for a highlight alone, <code>note</code> when you added a note to it. <code>highlighted</code> is when you made the highlight, <code>created</code> when it was exported.</p>
+<p>From there, they’re ordinary Markdown files: open them in your editor, link them from other notes, or move them into the right project or area.</p>
+<h2 id="how-it-works"id="how-it-works"
+>How It Works<button 
+    type="button" 
+    class="anchor" 
+    data-title="Copy link to clipboard" 
+    aria-label="Copy link to clipboard"
+    onclick="navigator.clipboard.writeText(location.origin + location.pathname + '#how-it-works');
+    const toast = document.createElement('div');
+    toast.className = 'toast-notification';
+    toast.textContent = '✓ Link copied';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.classList.add('show'), 10);
+    setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 2000);"
+>
+    <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 96 960 960" width="1em">
+        <path d="M450 776H280q-83 0-141.5-58.5T80 576q0-83 58.5-141.5T280 376h170v60H280q-58.333 0-99.167 40.765-40.833 40.764-40.833 99Q140 634 180.833 675q40.834 41 99.167 41h170v60ZM325 606v-60h310v60H325Zm185 170v-60h170q58.333 0 99.167-40.765 40.833-40.764 40.833-99Q820 518 779.167 477 738.333 436 680 436H510v-60h170q83 0 141.5 58.5T880 576q0 83-58.5 141.5T680 776H510Z"/>
+    </svg>
+</button>
+</h2><ul>
+<li>Each run exports only what you highlighted or changed since the last run, so you can run it after every reading session.</li>
+<li>Each note records its highlight’s <code>kobo_id</code>, so a highlight already in your notes is never written again, even if you export everything with <code>--all</code> or have the same book on two Kobos. kobo2md looks in the output folder by default; since I move highlights out of my Inbox, I point it at my whole notes folder with <code>--notes ~/notes</code>. <code>--notes</code> replaces the output folder as the place to look, so keep the output folder inside it, or pass it as a second <code>--notes</code>. Hidden folders such as <code>.trash</code> are skipped, so a highlight whose note you deleted to the trash can be exported again.</li>
+<li>Every connected Kobo is found automatically and recognised by its serial number, so each keeps track of its own new highlights.</li>
+<li>kobo2md copies the Kobo’s database to a temporary folder and reads the copy. It never writes to your e-reader.</li>
+</ul>
+<h2 id="how-to-install"id="how-to-install"
+>How to Install<button 
+    type="button" 
+    class="anchor" 
+    data-title="Copy link to clipboard" 
+    aria-label="Copy link to clipboard"
+    onclick="navigator.clipboard.writeText(location.origin + location.pathname + '#how-to-install');
+    const toast = document.createElement('div');
+    toast.className = 'toast-notification';
+    toast.textContent = '✓ Link copied';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.classList.add('show'), 10);
+    setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 2000);"
+>
+    <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 96 960 960" width="1em">
+        <path d="M450 776H280q-83 0-141.5-58.5T80 576q0-83 58.5-141.5T280 376h170v60H280q-58.333 0-99.167 40.765-40.833 40.764-40.833 99Q140 634 180.833 675q40.834 41 99.167 41h170v60ZM325 606v-60h310v60H325Zm185 170v-60h170q58.333 0 99.167-40.765 40.833-40.764 40.833-99Q820 518 779.167 477 738.333 436 680 436H510v-60h170q83 0 141.5 58.5T880 576q0 83-58.5 141.5T680 776H510Z"/>
+    </svg>
+</button>
+</h2><p>kobo2md is a single Python script. It needs Python 3.9 or newer and nothing else. Clone it and link it into your <code>PATH</code>:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">git clone https://codeberg.org/mebibite/kobo2md.git <span class="o">&amp;&amp;</span> <span class="nb">cd</span> kobo2md
+</span></span><span class="line"><span class="cl">mkdir -p ~/.local/bin
+</span></span><span class="line"><span class="cl">ln -sf <span class="s2">&#34;</span><span class="nv">$PWD</span><span class="s2">/kobo2md.py&#34;</span> ~/.local/bin/kobo2md
+</span></span></code></pre></div><p>On Windows, skip the link and run <code>py path\to\kobo2md.py</code> instead.</p>
+<p>To preview what would be exported without writing anything, add <code>--dry-run</code>. To skip <code>--output</code> and <code>--notes</code>, set them once with <code>export KOBO2MD_OUTPUT=~/notes/inbox</code> and <code>export KOBO2MD_NOTES=~/notes</code>.</p>
+<p>To export what changed after a given date instead of since the last run, use <code>--since 2026-09-01</code> (in UTC). Highlights already in your notes are still skipped.</p>
+<p>No Kobo at hand? Point kobo2md at a copy of its database, for example from a backup:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">kobo2md --db ~/backup/KoboReader.sqlite --device my-libra --output ~/notes/inbox
+</span></span></code></pre></div><p><code>--device</code> names the copy, so kobo2md remembers what it already exported from it.</p>
+<h2 id="run-it-automatically"id="run-it-automatically"
+>Run It Automatically<button 
+    type="button" 
+    class="anchor" 
+    data-title="Copy link to clipboard" 
+    aria-label="Copy link to clipboard"
+    onclick="navigator.clipboard.writeText(location.origin + location.pathname + '#run-it-automatically');
+    const toast = document.createElement('div');
+    toast.className = 'toast-notification';
+    toast.textContent = '✓ Link copied';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.classList.add('show'), 10);
+    setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 2000);"
+>
+    <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 96 960 960" width="1em">
+        <path d="M450 776H280q-83 0-141.5-58.5T80 576q0-83 58.5-141.5T280 376h170v60H280q-58.333 0-99.167 40.765-40.833 40.764-40.833 99Q140 634 180.833 675q40.834 41 99.167 41h170v60ZM325 606v-60h310v60H325Zm185 170v-60h170q58.333 0 99.167-40.765 40.833-40.764 40.833-99Q820 518 779.167 477 738.333 436 680 436H510v-60h170q83 0 141.5 58.5T880 576q0 83-58.5 141.5T680 776H510Z"/>
+    </svg>
+</button>
+</h2><p>Rather than running the command yourself, you can have it run whenever the Kobo is mounted, so highlights reach your notes as soon as you plug it in. On Linux with systemd and an automounter such as udiskie, save this as <code>~/.config/systemd/user/kobo2md.service</code>, changing the folders:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ini" data-lang="ini"><span class="line"><span class="cl"><span class="k">[Unit]</span>
+</span></span><span class="line"><span class="cl"><span class="na">Description</span><span class="o">=</span><span class="s">Export Kobo highlights to Markdown</span>
+</span></span><span class="line"><span class="cl"><span class="na">After</span><span class="o">=</span><span class="s">run-media-%u-KOBOeReader.mount</span>
+</span></span><span class="line"><span class="cl"><span class="na">BindsTo</span><span class="o">=</span><span class="s">run-media-%u-KOBOeReader.mount</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">[Service]</span>
+</span></span><span class="line"><span class="cl"><span class="na">Type</span><span class="o">=</span><span class="s">oneshot</span>
+</span></span><span class="line"><span class="cl"><span class="na">ExecStart</span><span class="o">=</span><span class="s">%h/.local/bin/kobo2md --output &#34;%h/notes/inbox&#34; --notes &#34;%h/notes&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">[Install]</span>
+</span></span><span class="line"><span class="cl"><span class="na">WantedBy</span><span class="o">=</span><span class="s">run-media-%u-KOBOeReader.mount</span>
+</span></span></code></pre></div><p>Then enable it:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">systemctl --user daemon-reload
+</span></span><span class="line"><span class="cl">systemctl --user <span class="nb">enable</span> kobo2md.service
+</span></span></code></pre></div><p>systemd doesn&rsquo;t read your shell&rsquo;s <code>KOBO2MD_*</code> variables, so the service passes <code>--output</code> and <code>--notes</code> itself. If your Kobo is mounted somewhere else, the <a href="https://codeberg.org/mebibite/kobo2md/src/branch/main/README.md#run-when-the-kobo-is-connected" target="_blank">README</a> explains how to find the unit name.</p>
+<h2 id="limitations"id="limitations"
+>Limitations<button 
+    type="button" 
+    class="anchor" 
+    data-title="Copy link to clipboard" 
+    aria-label="Copy link to clipboard"
+    onclick="navigator.clipboard.writeText(location.origin + location.pathname + '#limitations');
+    const toast = document.createElement('div');
+    toast.className = 'toast-notification';
+    toast.textContent = '✓ Link copied';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.classList.add('show'), 10);
+    setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 2000);"
+>
+    <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 96 960 960" width="1em">
+        <path d="M450 776H280q-83 0-141.5-58.5T80 576q0-83 58.5-141.5T280 376h170v60H280q-58.333 0-99.167 40.765-40.833 40.764-40.833 99Q140 634 180.833 675q40.834 41 99.167 41h170v60ZM325 606v-60h310v60H325Zm185 170v-60h170q58.333 0 99.167-40.765 40.833-40.764 40.833-99Q820 518 779.167 477 738.333 436 680 436H510v-60h170q83 0 141.5 58.5T880 576q0 83-58.5 141.5T680 776H510Z"/>
+    </svg>
+</button>
+</h2><p>If you edit a highlight or note on your Kobo after it was exported, its Markdown note isn’t updated. Edit the note itself, or delete it and run kobo2md with <code>--all</code> to export it again.</p>
+<p>kobo2md is open source, so anyone is welcome to use it or <a href="https://codeberg.org/mebibite/kobo2md" target="_blank">contribute</a>. Every option is documented in the <a href="https://codeberg.org/mebibite/kobo2md/src/branch/main/README.md" target="_blank">README</a>.</p>
+
+    </div>
+    
+    
+        
+        
+    
+        
+        
+    
+
+    <footer class="note-footer">
+        <div class="note-footer-nav">
+            <a href="/article/" class="note-footer-link">&larr; All articles</a>
+            
+        </div>
+    </footer>
+
+</article>
+
+
+
+        </div><script type="text/javascript" src="/js/jquery.min.js"></script>
+<script src="/js/isotope.pkgd.min.js"></script>
+<script src="/js/dark.js"></script>
+<script src="/js/lightbox.js"></script>
+<script src="/js/isotope.js"></script>
+
+</body>
+</html>
