@@ -206,7 +206,7 @@
             </span>
             
             
-            <span class="note-reading-time">· 4 min read</span>
+            <span class="note-reading-time">· 5 min read</span>
             
         </div>
 
@@ -224,7 +224,7 @@
         <img src="/images/article/syncing-kobo-highlights-to-markdown/kobo-libra-colour.jpg" alt="A woman holding a Kobo Libra Colour e-reader">
     </figure>
     <div class="note-content">
-        <p><a href="https://codeberg.org/mebibite/kobo2md" target="_blank">kobo2md</a> turns the highlights and notes on your Kobo into Markdown files, one file per highlight. It&rsquo;s free, open source, and runs on Linux, macOS and Windows.</p>
+        <p><a href="https://github.com/mebibite/kobo2md" target="_blank">kobo2md</a> turns the highlights and notes on your Kobo into Markdown files, one file per highlight. It&rsquo;s free, open source, and runs on Linux, macOS and Windows.</p>
 <h2 id="why-i-built-it"id="why-i-built-it"
 >Why I Built It<button 
     type="button" 
@@ -281,10 +281,11 @@
 </span></span></span><span class="line"><span class="cl"><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;Atomic Habits&#34;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="nt">author</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="s2">&#34;[[James Clear]]&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l">note</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;note&#34;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="nt">highlighted</span><span class="p">:</span><span class="w"> </span><span class="ld">2026-09-28</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="nt">created</span><span class="p">:</span><span class="w"> </span><span class="ld">2026-10-07</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="nt">kobo_id</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;6f1c…&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">kobo_hash</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;9b2e…&#34;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="nt">tags</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="s2">&#34;kobo&#34;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="nn">---</span><span class="w">
@@ -313,7 +314,7 @@
 </button>
 </h2><ul>
 <li>Each run exports only what you highlighted or changed since the last run, so you can run it after every reading session.</li>
-<li>Each note records its highlight’s <code>kobo_id</code>, so a highlight already in your notes is never written again, even if you export everything with <code>--all</code> or have the same book on two Kobos. kobo2md looks in the output folder by default; since I move highlights out of my Inbox, I point it at my whole notes folder with <code>--notes ~/notes</code>. <code>--notes</code> replaces the output folder as the place to look, so keep the output folder inside it, or pass it as a second <code>--notes</code>. Hidden folders such as <code>.trash</code> are skipped, so a highlight whose note you deleted to the trash can be exported again.</li>
+<li>Each note records its highlight’s <code>kobo_id</code>, so a highlight already in your notes never gets a second note, even if you export everything with <code>--all</code> or have the same book on two Kobos. kobo2md looks in the output folder by default; since I move highlights out of my Inbox, I point it at my whole notes folder with <code>--notes ~/notes</code>. <code>--notes</code> replaces the output folder as the place to look, so keep the output folder inside it, or pass it as a second <code>--notes</code>. Hidden folders such as <code>.trash</code> are skipped, so a highlight whose note you deleted to the trash can be exported again.</li>
 <li>Every connected Kobo is found automatically and recognised by its serial number, so each keeps track of its own new highlights.</li>
 <li>kobo2md copies the Kobo’s database to a temporary folder and reads the copy. It never writes to your e-reader.</li>
 </ul>
@@ -336,12 +337,12 @@
     </svg>
 </button>
 </h2><p>kobo2md is a single Python script. It needs Python 3.9 or newer and nothing else. Clone it and link it into your <code>PATH</code>:</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">git clone https://codeberg.org/mebibite/kobo2md.git <span class="o">&amp;&amp;</span> <span class="nb">cd</span> kobo2md
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">git clone https://github.com/mebibite/kobo2md.git <span class="o">&amp;&amp;</span> <span class="nb">cd</span> kobo2md
 </span></span><span class="line"><span class="cl">mkdir -p ~/.local/bin
 </span></span><span class="line"><span class="cl">ln -sf <span class="s2">&#34;</span><span class="nv">$PWD</span><span class="s2">/kobo2md.py&#34;</span> ~/.local/bin/kobo2md
 </span></span></code></pre></div><p>On Windows, skip the link and run <code>py path\to\kobo2md.py</code> instead.</p>
 <p>To preview what would be exported without writing anything, add <code>--dry-run</code>. To skip <code>--output</code> and <code>--notes</code>, set them once with <code>export KOBO2MD_OUTPUT=~/notes/inbox</code> and <code>export KOBO2MD_NOTES=~/notes</code>.</p>
-<p>To export what changed after a given date instead of since the last run, use <code>--since 2026-09-01</code> (in UTC). Highlights already in your notes are still skipped.</p>
+<p>To export what changed after a given date instead of since the last run, use <code>--since 2026-09-01</code> (in UTC). Highlights already in your notes still don&rsquo;t get a second note.</p>
 <p>No Kobo at hand? Point kobo2md at a copy of its database, for example from a backup:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">kobo2md --db ~/backup/KoboReader.sqlite --device my-libra --output ~/notes/inbox
 </span></span></code></pre></div><p><code>--device</code> names the copy, so kobo2md remembers what it already exported from it.</p>
@@ -371,21 +372,22 @@
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">[Service]</span>
 </span></span><span class="line"><span class="cl"><span class="na">Type</span><span class="o">=</span><span class="s">oneshot</span>
-</span></span><span class="line"><span class="cl"><span class="na">ExecStart</span><span class="o">=</span><span class="s">%h/.local/bin/kobo2md --output &#34;%h/notes/inbox&#34; --notes &#34;%h/notes&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="na">ExecStart</span><span class="o">=</span><span class="s">%h/.local/bin/kobo2md --db &#34;/run/media/%u/KOBOeReader/.kobo/KoboReader.sqlite&#34; --output &#34;%h/notes/inbox&#34; --notes &#34;%h/notes&#34;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">[Install]</span>
 </span></span><span class="line"><span class="cl"><span class="na">WantedBy</span><span class="o">=</span><span class="s">run-media-%u-KOBOeReader.mount</span>
 </span></span></code></pre></div><p>Then enable it:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">systemctl --user daemon-reload
 </span></span><span class="line"><span class="cl">systemctl --user <span class="nb">enable</span> kobo2md.service
-</span></span></code></pre></div><p>systemd doesn&rsquo;t read your shell&rsquo;s <code>KOBO2MD_*</code> variables, so the service passes <code>--output</code> and <code>--notes</code> itself. If your Kobo is mounted somewhere else, the <a href="https://codeberg.org/mebibite/kobo2md/src/branch/main/README.md#run-when-the-kobo-is-connected" target="_blank">README</a> explains how to find the unit name.</p>
-<h2 id="limitations"id="limitations"
->Limitations<button 
+</span></span><span class="line"><span class="cl">journalctl --user -u kobo2md      <span class="c1"># what the last runs did</span>
+</span></span></code></pre></div><p><code>--db</code> makes the service read only the Kobo that started it, not every drive connected at the time. systemd doesn&rsquo;t read your shell&rsquo;s <code>KOBO2MD_*</code> variables, so the service passes <code>--output</code> and <code>--notes</code> itself. If your Kobo is mounted somewhere else, the <a href="https://github.com/mebibite/kobo2md/blob/main/README.md#run-when-the-kobo-is-connected" target="_blank">README</a> explains how to find the unit name.</p>
+<h2 id="when-a-note-changes-on-the-kobo"id="when-a-note-changes-on-the-kobo"
+>When a Note Changes on the Kobo<button 
     type="button" 
     class="anchor" 
     data-title="Copy link to clipboard" 
     aria-label="Copy link to clipboard"
-    onclick="navigator.clipboard.writeText(location.origin + location.pathname + '#limitations');
+    onclick="navigator.clipboard.writeText(location.origin + location.pathname + '#when-a-note-changes-on-the-kobo');
     const toast = document.createElement('div');
     toast.className = 'toast-notification';
     toast.textContent = '✓ Link copied';
@@ -397,8 +399,12 @@
         <path d="M450 776H280q-83 0-141.5-58.5T80 576q0-83 58.5-141.5T280 376h170v60H280q-58.333 0-99.167 40.765-40.833 40.764-40.833 99Q140 634 180.833 675q40.834 41 99.167 41h170v60ZM325 606v-60h310v60H325Zm185 170v-60h170q58.333 0 99.167-40.765 40.833-40.764 40.833-99Q820 518 779.167 477 738.333 436 680 436H510v-60h170q83 0 141.5 58.5T880 576q0 83-58.5 141.5T680 776H510Z"/>
     </svg>
 </button>
-</h2><p>If you edit a highlight or note on your Kobo after it was exported, its Markdown note isn’t updated. Edit the note itself, or delete it and run kobo2md with <code>--all</code> to export it again.</p>
-<p>kobo2md is open source, so anyone is welcome to use it or <a href="https://codeberg.org/mebibite/kobo2md" target="_blank">contribute</a>. Every option is documented in the <a href="https://codeberg.org/mebibite/kobo2md/src/branch/main/README.md" target="_blank">README</a>.</p>
+</h2><p>If you edit or delete the note you typed on your Kobo after its highlight was exported, the next run updates the Markdown note:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-console" data-lang="console"><span class="line"><span class="cl"><span class="gp">$</span> kobo2md --output ~/notes/inbox --notes ~/notes
+</span></span><span class="line"><span class="cl"><span class="go">↻ /home/you/notes/Atomic Habits - You do not rise to the level of your goals. You fall to.md
+</span></span></span><span class="line"><span class="cl"><span class="go">1 note(s) updated on N418180000001.
+</span></span></span></code></pre></div><p>Only the text below the front matter is rewritten, so the note keeps its name, folder and properties, including tags you added. <code>kobo_hash</code> is a fingerprint of that text as it was exported, which tells kobo2md whether you changed it since. If you did, for example by adding your own thoughts below the quote, kobo2md leaves the note as it is and tells you, so you can bring the change over yourself. Notes exported by an older version of kobo2md, without <code>kobo_hash</code>, are reported the same way.</p>
+<p>kobo2md is open source, so anyone is welcome to use it or <a href="https://github.com/mebibite/kobo2md" target="_blank">contribute</a>.</p>
 
     </div>
     
