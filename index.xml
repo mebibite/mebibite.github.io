@@ -12,9 +12,16 @@
 			<copyright>Tomas Beaujean</copyright>
 		
 		
-			<lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0000</lastBuildDate>
+			<lastBuildDate>Sat, 26 Dec 2026 00:00:00 +0000</lastBuildDate>
 		
 			<atom:link href="https://mebibite.net/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Keyboard Text Selection in Zathura</title>
+				<link>https://mebibite.net/article/keyboard-text-selection-in-zathura/</link>
+				<pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://mebibite.net/article/keyboard-text-selection-in-zathura/</guid>
+				<description>&lt;h2 id=&#34;introduction&#34;id=&#34;introduction&#34;&#xA;&gt;Introduction&lt;button &#xA;    type=&#34;button&#34; &#xA;    class=&#34;anchor&#34; &#xA;    data-title=&#34;Copy link to clipboard&#34; &#xA;    aria-label=&#34;Copy link to clipboard&#34;&#xA;    onclick=&#34;navigator.clipboard.writeText(location.origin + location.pathname + &#39;#introduction&#39;);&#xA;    const toast = document.createElement(&#39;div&#39;);&#xA;    toast.className = &#39;toast-notification&#39;;&#xA;    toast.textContent = &#39;✓ Link copied&#39;;&#xA;    document.body.appendChild(toast);&#xA;    setTimeout(() =&gt; toast.classList.add(&#39;show&#39;), 10);&#xA;    setTimeout(() =&gt; { toast.classList.remove(&#39;show&#39;); setTimeout(() =&gt; toast.remove(), 300); }, 2000);&#34;&#xA;&gt;&#xA;    &lt;svg xmlns=&#34;http://www.w3.org/2000/svg&#34; height=&#34;1em&#34; viewBox=&#34;0 96 960 960&#34; width=&#34;1em&#34;&gt;&#xA;        &lt;path d=&#34;M450 776H280q-83 0-141.5-58.5T80 576q0-83 58.5-141.5T280 376h170v60H280q-58.333 0-99.167 40.765-40.833 40.764-40.833 99Q140 634 180.833 675q40.834 41 99.167 41h170v60ZM325 606v-60h310v60H325Zm185 170v-60h170q58.333 0 99.167-40.765 40.833-40.764 40.833-99Q820 518 779.167 477 738.333 436 680 436H510v-60h170q83 0 141.5 58.5T880 576q0 83-58.5 141.5T680 776H510Z&#34;/&gt;&#xA;    &lt;/svg&gt;&#xA;&lt;/button&gt;&#xA;&lt;/h2&gt;&lt;p&gt;&lt;a href=&#34;https://pwmt.org/projects/zathura/&#34; target=&#34;_blank&#34;&gt;Zathura&lt;/a&gt; is a free and open-source document viewer for Linux and other Unix-like systems. It supports PDF, PostScript, DjVu and comic book archives through plugins, and its interface is deliberately minimal: there are no toolbars or menus, only the page. It is started from the terminal (&lt;code&gt;zathura file.pdf&lt;/code&gt;) and operated primarily from the keyboard, with vim-like key bindings; the mouse remains available.&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>A Notebook Calculator for Neovim</title>
 				<link>https://mebibite.net/article/a-notebook-calculator-for-neovim/</link>

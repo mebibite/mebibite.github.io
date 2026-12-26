@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    
+    <meta name="color-scheme" content="light dark">
+    <script>
+        (function () {
+            var theme;
+            try { theme = localStorage.getItem('theme'); } catch (e) {}
+            if (!theme) theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            var root = document.documentElement;
+            if (theme === 'dark') root.classList.add('dark-theme');
+            root.style.colorScheme = theme;
+        })();
+    </script>
+
+    
+    
+    
+    
+    <title>mebibite | Keyboard Text Selection in Zathura</title>
+
+    
+    
+    
+    
+    <meta name="description" content="Zathura, a keyboard-driven document viewer, offered text selection only with the mouse and only within a single page. This article describes a vim-style visual mode that selects and copies text and images from the keyboard and across page boundaries, together with the plugin interface it relies on. It is available from Zathura 2026.12.22.">
+
+    
+    <link rel="canonical" href="https://mebibite.net/article/keyboard-text-selection-in-zathura/">
+
+    
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+    
+    
+    <meta name="author" content="Tomas Beaujean">
+    
+    
+    
+        
+    <meta name="keywords" content="productivity, project">
+        
+    
+
+    
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<meta property="og:site_name" content="mebibite" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Keyboard Text Selection in Zathura" />
+<meta property="og:description" content="Zathura, a keyboard-driven document viewer, offered text selection only with the mouse and only within a single page. This article describes a vim-style visual mode that selects and copies text and images from the keyboard and across page boundaries, together with the plugin interface it relies on. It is available from Zathura 2026.12.22." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://mebibite.net/article/keyboard-text-selection-in-zathura/" />
+
+<meta property="og:image" content="https://mebibite.net/images/article/keyboard-text-selection-in-zathura/banner.png" />
+<meta property="og:image:alt" content="Tomas Beaujean" />
+
+
+  <meta property="article:published_time" content="2026-12-26T00:00:00Z" />
+  <meta property="article:modified_time" content="2026-12-26T00:00:00Z" />
+  <meta property="article:author" content="Tomas Beaujean" />
+  <meta property="article:tag" content="productivity" /><meta property="article:tag" content="project" />
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<meta name="twitter:card" content="summary_large_image" />
+
+<meta name="twitter:site" content="@mebibite" />
+<meta name="twitter:creator" content="@mebibite" />
+
+<meta name="twitter:title" content="Keyboard Text Selection in Zathura" />
+<meta name="twitter:description" content="Zathura, a keyboard-driven document viewer, offered text selection only with the mouse and only within a single page. This article describes a vim-style visual mode that selects and copies text and images from the keyboard and across page boundaries, together with the plugin interface it relies on. It is available from Zathura 2026.12.22." />
+
+<meta name="twitter:image" content="https://mebibite.net/images/article/keyboard-text-selection-in-zathura/banner.png" />
+<meta name="twitter:image:alt" content="Tomas Beaujean" />
+
+
+
+    
+    
+    
+    <link rel="alternate" type="application/rss+xml" href="https://mebibite.net/article/index.xml" title="mebibite">
+    
+
+    
+    
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/style.css">
+    <link rel="stylesheet" type="text/css" href="/css/syntax.css">
+
+    
+    
+
+    
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https:\/\/mebibite.net\/article\/keyboard-text-selection-in-zathura\/"
+      },
+      "headline": "Keyboard Text Selection in Zathura",
+      "description": "Zathura, a keyboard-driven document viewer, offered text selection only with the mouse and only within a single page. This article describes a vim-style visual mode that selects and copies text and images from the keyboard and across page boundaries, together with the plugin interface it relies on. It is available from Zathura 2026.12.22."
+      ,"datePublished": "2026-12-26T00:00:00Z"
+      ,"dateModified": "2026-12-26T00:00:00Z"
+      ,
+      "author": {
+        "@type": "Person",
+        "name": "Tomas Beaujean"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Tomas Beaujean"
+      }
+      
+      ,"keywords": ["productivity", "project"]
+    }
+    </script>
+    
+
+</head>
+<body>
+
+
+
+
+<nav style="padding: 1.5rem 0 0; margin-bottom: 1.5rem;">
+    <div style="max-width: 90ch; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 1.5rem 1rem;">
+        <a href="https://mebibite.net/" style="display: inline-flex; align-items: center; gap: 0.5rem; border-bottom: none; text-decoration: none; line-height: 1;">
+            
+            
+            <span style="font-family: var(--font-heading); font-weight: 600; font-size: 18px; color: var(--text-primary); line-height: 1;">mebibite</span>
+        </a>
+        <ul style="display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; align-items: center;">
+            
+                <li style="margin: 0;">
+                    <a href="/article/" style="border-bottom: none; font-family: var(--font-body); font-size: 0.9rem; color: var(--text-primary); color: var(--accent); font-weight: 700; border-bottom: 2px solid var(--accent); padding-bottom: 2px;">articles</a>
+                </li>
+            
+                <li style="margin: 0;">
+                    <a href="/projects/" style="border-bottom: none; font-family: var(--font-body); font-size: 0.9rem; color: var(--text-primary);">projects</a>
+                </li>
+            
+                <li style="margin: 0;">
+                    <a href="/whoami/" style="border-bottom: none; font-family: var(--font-body); font-size: 0.9rem; color: var(--text-primary);">whoami</a>
+                </li>
+            
+        </ul>
+    </div>
+    <hr style="border: none; border-top: 1px solid var(--border); margin: 0 auto; max-width: 90ch;">
+</nav>
+
+<div id="content">
+<article class="note"><header class="note-header">
+        
+        <h1 class="note-title">Keyboard Text Selection in Zathura</h1>
+
+        
+
+        <div class="note-meta-bar">
+            
+            
+            <span class="note-dates">
+                Dec 26, 2026
+                
+            </span>
+            
+            
+            <span class="note-reading-time">· 8 min read</span>
+            
+        </div>
+
+        
+        <div class="note-tags">
+            
+            <a href="/tags/productivity/" class="note-tag">productivity</a>
+            
+            <a href="/tags/project/" class="note-tag">project</a>
+            
+        </div>
+        
+    </header>
+    <figure class="note-hero">
+        <img src="/images/article/keyboard-text-selection-in-zathura/banner.png" alt="A book page in Zathura&#39;s visual mode, with a sentence of lorem ipsum selected across two lines and the caret at its end, above a geometric figure">
+    </figure>
+    <div class="note-content">
+        <h2 id="introduction"id="introduction"
+>Introduction<button 
+    type="button" 
+    class="anchor" 
+    data-title="Copy link to clipboard" 
+    aria-label="Copy link to clipboard"
+    onclick="navigator.clipboard.writeText(location.origin + location.pathname + '#introduction');
+    const toast = document.createElement('div');
+    toast.className = 'toast-notification';
+    toast.textContent = '✓ Link copied';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.classList.add('show'), 10);
+    setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 2000);"
+>
+    <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 96 960 960" width="1em">
+        <path d="M450 776H280q-83 0-141.5-58.5T80 576q0-83 58.5-141.5T280 376h170v60H280q-58.333 0-99.167 40.765-40.833 40.764-40.833 99Q140 634 180.833 675q40.834 41 99.167 41h170v60ZM325 606v-60h310v60H325Zm185 170v-60h170q58.333 0 99.167-40.765 40.833-40.764 40.833-99Q820 518 779.167 477 738.333 436 680 436H510v-60h170q83 0 141.5 58.5T880 576q0 83-58.5 141.5T680 776H510Z"/>
+    </svg>
+</button>
+</h2><p><a href="https://pwmt.org/projects/zathura/" target="_blank">Zathura</a> is a free and open-source document viewer for Linux and other Unix-like systems. It supports PDF, PostScript, DjVu and comic book archives through plugins, and its interface is deliberately minimal: there are no toolbars or menus, only the page. It is started from the terminal (<code>zathura file.pdf</code>) and operated primarily from the keyboard, with vim-like key bindings; the mouse remains available.</p>
+<p>Text selection was the notable exception to this keyboard-driven design. I implemented a visual mode, modelled on vim&rsquo;s, that selects and copies text and images from the keyboard and across page boundaries. It has been merged upstream and is available from Zathura 2026.12.22. This article describes the interaction model, the plugin interface it requires, its implementation and its configuration.</p>
+<h2 id="background"id="background"
+>Background<button 
+    type="button" 
+    class="anchor" 
+    data-title="Copy link to clipboard" 
+    aria-label="Copy link to clipboard"
+    onclick="navigator.clipboard.writeText(location.origin + location.pathname + '#background');
+    const toast = document.createElement('div');
+    toast.className = 'toast-notification';
+    toast.textContent = '✓ Link copied';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.classList.add('show'), 10);
+    setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 2000);"
+>
+    <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 96 960 960" width="1em">
+        <path d="M450 776H280q-83 0-141.5-58.5T80 576q0-83 58.5-141.5T280 376h170v60H280q-58.333 0-99.167 40.765-40.833 40.764-40.833 99Q140 634 180.833 675q40.834 41 99.167 41h170v60ZM325 606v-60h310v60H325Zm185 170v-60h170q58.333 0 99.167-40.765 40.833-40.764 40.833-99Q820 518 779.167 477 738.333 436 680 436H510v-60h170q83 0 141.5 58.5T880 576q0 83-58.5 141.5T680 776H510Z"/>
+    </svg>
+</button>
+</h2><p>Zathura delegates the reading of each document format to a plugin. Before this work, the plugin interface could return the text between two points on a page, which is what mouse selection relied on: the user dragged across a region, and the text it covered was copied when the button was released. This approach had three consequences:</p>
+<ul>
+<li>Selecting text required the mouse, in an application otherwise operated from the keyboard.</li>
+<li>A selection could not extend beyond the page on which it started. A paragraph continuing on the next page had to be copied in two parts and joined manually.</li>
+<li>Images could be copied only through a context menu opened with the right mouse button.</li>
+</ul>
+<p>The interface did not expose the position of individual characters. Without that information, a caret cannot be moved by character, word or line, and keyboard selection is not possible.</p>
+<h2 id="design-goals"id="design-goals"
+>Design Goals<button 
+    type="button" 
+    class="anchor" 
+    data-title="Copy link to clipboard" 
+    aria-label="Copy link to clipboard"
+    onclick="navigator.clipboard.writeText(location.origin + location.pathname + '#design-goals');
+    const toast = document.createElement('div');
+    toast.className = 'toast-notification';
+    toast.textContent = '✓ Link copied';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.classList.add('show'), 10);
+    setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 2000);"
+>
+    <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 96 960 960" width="1em">
+        <path d="M450 776H280q-83 0-141.5-58.5T80 576q0-83 58.5-141.5T280 376h170v60H280q-58.333 0-99.167 40.765-40.833 40.764-40.833 99Q140 634 180.833 675q40.834 41 99.167 41h170v60ZM325 606v-60h310v60H325Zm185 170v-60h170q58.333 0 99.167-40.765 40.833-40.764 40.833-99Q820 518 779.167 477 738.333 436 680 436H510v-60h170q83 0 141.5 58.5T880 576q0 83-58.5 141.5T680 776H510Z"/>
+    </svg>
+</button>
+</h2><p>The design followed four goals:</p>
+<ol>
+<li>All selection and copying should be possible from the keyboard alone.</li>
+<li>The behaviour should match vim&rsquo;s visual mode closely, so that existing knowledge of its motions, operators and text objects carries over.</li>
+<li>Selections should cross page boundaries, from the keyboard and with the mouse.</li>
+<li>Plugins that do not provide the new information should continue to work, with their previous behaviour.</li>
+</ol>
+<h2 id="related-work"id="related-work"
+>Related Work<button 
+    type="button" 
+    class="anchor" 
+    data-title="Copy link to clipboard" 
+    aria-label="Copy link to clipboard"
+    onclick="navigator.clipboard.writeText(location.origin + location.pathname + '#related-work');
+    const toast = document.createElement('div');
+    toast.className = 'toast-notification';
+    toast.textContent = '✓ Link copied';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.classList.add('show'), 10);
+    setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 2000);"
+>
+    <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 96 960 960" width="1em">
+        <path d="M450 776H280q-83 0-141.5-58.5T80 576q0-83 58.5-141.5T280 376h170v60H280q-58.333 0-99.167 40.765-40.833 40.764-40.833 99Q140 634 180.833 675q40.834 41 99.167 41h170v60ZM325 606v-60h310v60H325Zm185 170v-60h170q58.333 0 99.167-40.765 40.833-40.764 40.833-99Q820 518 779.167 477 738.333 436 680 436H510v-60h170q83 0 141.5 58.5T880 576q0 83-58.5 141.5T680 776H510Z"/>
+    </svg>
+</button>
+</h2><p>The interaction model is taken from vim&rsquo;s visual mode. A caret that moves through text before a selection begins is also found in keyboard-driven web browsers, such as the caret modes of Vimium and qutebrowser. Jumping by labels follows the approach of editor plugins such as EasyMotion, hop.nvim and, most directly, <a href="https://github.com/folke/flash.nvim" target="_blank">flash.nvim</a>, which place short labels on visible targets so that any of them can be reached in one or two keystrokes.</p>
+<h2 id="interaction-model"id="interaction-model"
+>Interaction Model<button 
+    type="button" 
+    class="anchor" 
+    data-title="Copy link to clipboard" 
+    aria-label="Copy link to clipboard"
+    onclick="navigator.clipboard.writeText(location.origin + location.pathname + '#interaction-model');
+    const toast = document.createElement('div');
+    toast.className = 'toast-notification';
+    toast.textContent = '✓ Link copied';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.classList.add('show'), 10);
+    setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 2000);"
+>
+    <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 96 960 960" width="1em">
+        <path d="M450 776H280q-83 0-141.5-58.5T80 576q0-83 58.5-141.5T280 376h170v60H280q-58.333 0-99.167 40.765-40.833 40.764-40.833 99Q140 634 180.833 675q40.834 41 99.167 41h170v60ZM325 606v-60h310v60H325Zm185 170v-60h170q58.333 0 99.167-40.765 40.833-40.764 40.833-99Q820 518 779.167 477 738.333 436 680 436H510v-60h170q83 0 141.5 58.5T880 576q0 83-58.5 141.5T680 776H510Z"/>
+    </svg>
+</button>
+</h2><p>Visual mode works with PDF documents (through either the Poppler or the MuPDF plugin) and DjVu documents. It has four states, each indicated at the bottom of the window: caret (<code>-- CARET --</code>), characterwise selection (<code>-- VISUAL --</code>), linewise selection (<code>-- VISUAL LINE --</code>) and image selection (<code>-- IMAGE --</code>).</p>
+<h3 id="caret-and-motions"id="caret-and-motions"
+>Caret and Motions<button 
+    type="button" 
+    class="anchor" 
+    data-title="Copy link to clipboard" 
+    aria-label="Copy link to clipboard"
+    onclick="navigator.clipboard.writeText(location.origin + location.pathname + '#caret-and-motions');
+    const toast = document.createElement('div');
+    toast.className = 'toast-notification';
+    toast.textContent = '✓ Link copied';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.classList.add('show'), 10);
+    setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 2000);"
+>
+    <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 96 960 960" width="1em">
+        <path d="M450 776H280q-83 0-141.5-58.5T80 576q0-83 58.5-141.5T280 376h170v60H280q-58.333 0-99.167 40.765-40.833 40.764-40.833 99Q140 634 180.833 675q40.834 41 99.167 41h170v60ZM325 606v-60h310v60H325Zm185 170v-60h170q58.333 0 99.167-40.765 40.833-40.764 40.833-99Q820 518 779.167 477 738.333 436 680 436H510v-60h170q83 0 141.5 58.5T880 576q0 83-58.5 141.5T680 776H510Z"/>
+    </svg>
+</button>
+</h3><p>In normal mode, <code>v</code> places a caret on the first character below the top of the view, or on the current search result if there is one. No text is selected in this state. The caret is moved with vim&rsquo;s motions:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Keys</th>
+					<th>Motion</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>h</code> <code>j</code> <code>k</code> <code>l</code></td>
+					<td>By character, or by line, preserving the column across shorter lines</td>
+			</tr>
+			<tr>
+					<td><code>w</code> <code>b</code> <code>e</code>, <code>W</code> <code>B</code> <code>E</code></td>
+					<td>By word, using vim&rsquo;s word classes</td>
+			</tr>
+			<tr>
+					<td><code>0</code> <code>^</code> <code>$</code></td>
+					<td>To the start of the line, its first non-blank character, or its end</td>
+			</tr>
+			<tr>
+					<td><code>gg</code> <code>G</code></td>
+					<td>To the start or end of the document</td>
+			</tr>
+			<tr>
+					<td><code>f</code> <code>F</code> <code>t</code> <code>T</code> + a character, <code>;</code> <code>,</code></td>
+					<td>To a character on the line, and repetition of that search</td>
+			</tr>
+	</tbody>
+</table>
+<p>All motions accept a count, as in <code>3w</code>, <code>10j</code> or <code>2f,</code>. The motions <code>j</code> and <code>k</code> and the word motions continue onto the next or previous page with text when they reach the edge of the current one. The view follows the caret, keeping a margin of approximately three lines.</p>
+<h3 id="selection-and-copying"id="selection-and-copying"
+>Selection and Copying<button 
+    type="button" 
+    class="anchor" 
+    data-title="Copy link to clipboard" 
+    aria-label="Copy link to clipboard"
+    onclick="navigator.clipboard.writeText(location.origin + location.pathname + '#selection-and-copying');
+    const toast = document.createElement('div');
+    toast.className = 'toast-notification';
+    toast.textContent = '✓ Link copied';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.classList.add('show'), 10);
+    setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 2000);"
+>
+    <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 96 960 960" width="1em">
+        <path d="M450 776H280q-83 0-141.5-58.5T80 576q0-83 58.5-141.5T280 376h170v60H280q-58.333 0-99.167 40.765-40.833 40.764-40.833 99Q140 634 180.833 675q40.834 41 99.167 41h170v60ZM325 606v-60h310v60H325Zm185 170v-60h170q58.333 0 99.167-40.765 40.833-40.764 40.833-99Q820 518 779.167 477 738.333 436 680 436H510v-60h170q83 0 141.5 58.5T880 576q0 83-58.5 141.5T680 776H510Z"/>
+    </svg>
+</button>
+</h3><p>Pressing <code>v</code> again starts a characterwise selection anchored at the caret; <code>V</code> starts a linewise selection and is also available directly from normal mode. Pressing the same key again ends the selection. The text objects <code>iw</code>, <code>aw</code>, <code>iW</code> and <code>aW</code> select the word under the caret, <code>o</code> moves the caret to the other end of the selection, and <code>gv</code> in normal mode restores the previous selection.</p>
+<p><code>y</code> copies the selection and returns to normal mode. The copied text is highlighted briefly, as a visual confirmation of what was copied. <code>Esc</code> clears the selection and leaves visual mode without copying.</p>
+<p>Without a selection, <code>y</code> acts as vim&rsquo;s operator: it waits for a motion, a character search, a text object or a label (described below), and copies the text it covers while remaining in visual mode. Examples are <code>yiw</code> (the word under the caret), <code>y$</code> (to the end of the line) and <code>yy</code> (the whole line; <code>3yy</code> copies three lines). The extent of the copied text follows vim&rsquo;s rules: <code>e</code>, <code>E</code>, <code>$</code>, <code>f</code> and <code>t</code> include the character on which they end; <code>j</code>, <code>k</code>, <code>gg</code> and <code>G</code> copy whole lines; the remaining motions exclude the final character. <code>Y</code> copies to the end of the line, and <code>Esc</code> after <code>y</code> cancels only the pending operator.</p>
+<p>Since the motions cross pages, selections do as well. When a selection spans several pages, the text of each page is joined with a newline and copied as a single string.</p>
+<h3 id="labels"id="labels"
+>Labels<button 
+    type="button" 
+    class="anchor" 
+    data-title="Copy link to clipboard" 
+    aria-label="Copy link to clipboard"
+    onclick="navigator.clipboard.writeText(location.origin + location.pathname + '#labels');
+    const toast = document.createElement('div');
+    toast.className = 'toast-notification';
+    toast.textContent = '✓ Link copied';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.classList.add('show'), 10);
+    setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 2000);"
+>
+    <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 96 960 960" width="1em">
+        <path d="M450 776H280q-83 0-141.5-58.5T80 576q0-83 58.5-141.5T280 376h170v60H280q-58.333 0-99.167 40.765-40.833 40.764-40.833 99Q140 634 180.833 675q40.834 41 99.167 41h170v60ZM325 606v-60h310v60H325Zm185 170v-60h170q58.333 0 99.167-40.765 40.833-40.764 40.833-99Q820 518 779.167 477 738.333 436 680 436H510v-60h170q83 0 141.5 58.5T880 576q0 83-58.5 141.5T680 776H510Z"/>
+    </svg>
+</button>
+</h3><p>Moving word by word across a page requires many keystrokes. Pressing <code>s</code> therefore places a label on every visible word of every visible page and opens a &ldquo;Jump to label:&rdquo; prompt. Labels consist of one letter, or of two letters when more than 26 targets are visible. Letters are taken in the order <code>asdfghjkl…</code>, and the targets nearest the caret receive the first ones, so that short jumps use home-row keys. Typing a complete label moves the caret to that word without confirmation. Combined with the operator, <code>ys</code> followed by a label copies the text from the caret up to that word.</p>
+<h3 id="images"id="images"
+>Images<button 
+    type="button" 
+    class="anchor" 
+    data-title="Copy link to clipboard" 
+    aria-label="Copy link to clipboard"
+    onclick="navigator.clipboard.writeText(location.origin + location.pathname + '#images');
+    const toast = document.createElement('div');
+    toast.className = 'toast-notification';
+    toast.textContent = '✓ Link copied';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.classList.add('show'), 10);
+    setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 2000);"
+>
+    <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 96 960 960" width="1em">
+        <path d="M450 776H280q-83 0-141.5-58.5T80 576q0-83 58.5-141.5T280 376h170v60H280q-58.333 0-99.167 40.765-40.833 40.764-40.833 99Q140 634 180.833 675q40.834 41 99.167 41h170v60ZM325 606v-60h310v60H325Zm185 170v-60h170q58.333 0 99.167-40.765 40.833-40.764 40.833-99Q820 518 779.167 477 738.333 436 680 436H510v-60h170q83 0 141.5 58.5T880 576q0 83-58.5 141.5T680 776H510Z"/>
+    </svg>
+</button>
+</h3><p>The same labels are placed on visible images, each of which is also outlined. Typing an image&rsquo;s label selects it and enters the image state, in which <code>y</code> copies the image to the clipboard. Any motion, or <code>v</code> or <code>V</code>, returns to the text adjacent to the image.</p>
+<p><img src="/images/article/keyboard-text-selection-in-zathura/labels.png" alt="A book page in Zathura after pressing s, with a two-letter label on every visible word and the figure outlined with its own label"></p>
+<h3 id="mouse-selection-across-pages"id="mouse-selection-across-pages"
+>Mouse Selection Across Pages<button 
+    type="button" 
+    class="anchor" 
+    data-title="Copy link to clipboard" 
+    aria-label="Copy link to clipboard"
+    onclick="navigator.clipboard.writeText(location.origin + location.pathname + '#mouse-selection-across-pages');
+    const toast = document.createElement('div');
+    toast.className = 'toast-notification';
+    toast.textContent = '✓ Link copied';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.classList.add('show'), 10);
+    setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 2000);"
+>
+    <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 96 960 960" width="1em">
+        <path d="M450 776H280q-83 0-141.5-58.5T80 576q0-83 58.5-141.5T280 376h170v60H280q-58.333 0-99.167 40.765-40.833 40.764-40.833 99Q140 634 180.833 675q40.834 41 99.167 41h170v60ZM325 606v-60h310v60H325Zm185 170v-60h170q58.333 0 99.167-40.765 40.833-40.764 40.833-99Q820 518 779.167 477 738.333 436 680 436H510v-60h170q83 0 141.5 58.5T880 576q0 83-58.5 141.5T680 776H510Z"/>
+    </svg>
+</button>
+</h3><p>Mouse selection was extended in the same way. While the left button is held, the pointer is tracked across the whole document rather than within a single page, so a drag that continues onto the next page extends the selection there. Holding the pointer within 30 pixels of the top or bottom edge of the window scrolls the view. The text from all pages is copied as a single string. For plugins that do not provide the text layout described below, mouse selection behaves exactly as before.</p>
+<h2 id="implementation"id="implementation"
+>Implementation<button 
+    type="button" 
+    class="anchor" 
+    data-title="Copy link to clipboard" 
+    aria-label="Copy link to clipboard"
+    onclick="navigator.clipboard.writeText(location.origin + location.pathname + '#implementation');
+    const toast = document.createElement('div');
+    toast.className = 'toast-notification';
+    toast.textContent = '✓ Link copied';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.classList.add('show'), 10);
+    setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 2000);"
+>
+    <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 96 960 960" width="1em">
+        <path d="M450 776H280q-83 0-141.5-58.5T80 576q0-83 58.5-141.5T280 376h170v60H280q-58.333 0-99.167 40.765-40.833 40.764-40.833 99Q140 634 180.833 675q40.834 41 99.167 41h170v60ZM325 606v-60h310v60H325Zm185 170v-60h170q58.333 0 99.167-40.765 40.833-40.764 40.833-99Q820 518 779.167 477 738.333 436 680 436H510v-60h170q83 0 141.5 58.5T880 576q0 83-58.5 141.5T680 776H510Z"/>
+    </svg>
+</button>
+</h2><p>The work consists of one addition to the plugin interface and a set of components in Zathura itself.</p>
+<h3 id="plugin-interface"id="plugin-interface"
+>Plugin Interface<button 
+    type="button" 
+    class="anchor" 
+    data-title="Copy link to clipboard" 
+    aria-label="Copy link to clipboard"
+    onclick="navigator.clipboard.writeText(location.origin + location.pathname + '#plugin-interface');
+    const toast = document.createElement('div');
+    toast.className = 'toast-notification';
+    toast.textContent = '✓ Link copied';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.classList.add('show'), 10);
+    setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 2000);"
+>
+    <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 96 960 960" width="1em">
+        <path d="M450 776H280q-83 0-141.5-58.5T80 576q0-83 58.5-141.5T280 376h170v60H280q-58.333 0-99.167 40.765-40.833 40.764-40.833 99Q140 634 180.833 675q40.834 41 99.167 41h170v60ZM325 606v-60h310v60H325Zm185 170v-60h170q58.333 0 99.167-40.765 40.833-40.764 40.833-99Q820 518 779.167 477 738.333 436 680 436H510v-60h170q83 0 141.5 58.5T880 576q0 83-58.5 141.5T680 776H510Z"/>
+    </svg>
+</button>
+</h3><p>A new, optional plugin function, <code>page_get_text_layout</code>, returns the text of a page in reading order, with lines separated by newlines, together with one bounding box per character in page coordinates. Zathura retrieves this layout on first use and caches it for the lifetime of the page. A layout is rejected if the number of boxes does not match the number of characters, or if the text is not valid UTF-8, in which case the page is treated as having no text. When a plugin does not implement the function at all, visual mode reports that text selection is not supported for the document.</p>
+<p>Because the function is optional, plugins that do not implement it continue to work without changes to their source code. Adding it to the plugin interface did, however, change its binary layout: the plugin API version increased from 8 to 9 and the ABI version from 9 to 10, so existing plugins must be rebuilt against the new version. The Poppler, MuPDF and DjVu plugins implement the function. The PostScript and comic book plugins do not extract text, and need no change.</p>
+<p>Images required no extension: they are located and rendered through functions the plugin interface already provided.</p>
+<h3 id="zathura"id="zathura"
+>Zathura<button 
+    type="button" 
+    class="anchor" 
+    data-title="Copy link to clipboard" 
+    aria-label="Copy link to clipboard"
+    onclick="navigator.clipboard.writeText(location.origin + location.pathname + '#zathura');
+    const toast = document.createElement('div');
+    toast.className = 'toast-notification';
+    toast.textContent = '✓ Link copied';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.classList.add('show'), 10);
+    setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 2000);"
+>
+    <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 96 960 960" width="1em">
+        <path d="M450 776H280q-83 0-141.5-58.5T80 576q0-83 58.5-141.5T280 376h170v60H280q-58.333 0-99.167 40.765-40.833 40.764-40.833 99Q140 634 180.833 675q40.834 41 99.167 41h170v60ZM325 606v-60h310v60H325Zm185 170v-60h170q58.333 0 99.167-40.765 40.833-40.764 40.833-99Q820 518 779.167 477 738.333 436 680 436H510v-60h170q83 0 141.5 58.5T880 576q0 83-58.5 141.5T680 776H510Z"/>
+    </svg>
+</button>
+</h3><p>The remaining functionality is implemented in Zathura: the visual mode and its states, the motions, selection, labels, image selection, copying and the mouse tracking across pages. The motions are implemented as pure functions over a page&rsquo;s text and character boxes, which allows them to be covered by unit tests independently of the user interface. The caret, the keyboard selection, the labels and the copy highlight are drawn on separate layers, so the existing drawing of mouse selections and search results is unchanged. The character searches <code>f</code>, <code>F</code>, <code>t</code> and <code>T</code> read the following key directly rather than through one key binding per character, so any character, including a space, can be searched for.</p>
+<h2 id="configuration"id="configuration"
+>Configuration<button 
+    type="button" 
+    class="anchor" 
+    data-title="Copy link to clipboard" 
+    aria-label="Copy link to clipboard"
+    onclick="navigator.clipboard.writeText(location.origin + location.pathname + '#configuration');
+    const toast = document.createElement('div');
+    toast.className = 'toast-notification';
+    toast.textContent = '✓ Link copied';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.classList.add('show'), 10);
+    setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 2000);"
+>
+    <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 96 960 960" width="1em">
+        <path d="M450 776H280q-83 0-141.5-58.5T80 576q0-83 58.5-141.5T280 376h170v60H280q-58.333 0-99.167 40.765-40.833 40.764-40.833 99Q140 634 180.833 675q40.834 41 99.167 41h170v60ZM325 606v-60h310v60H325Zm185 170v-60h170q58.333 0 99.167-40.765 40.833-40.764 40.833-99Q820 518 779.167 477 738.333 436 680 436H510v-60h170q83 0 141.5 58.5T880 576q0 83-58.5 141.5T680 776H510Z"/>
+    </svg>
+</button>
+</h2><p>Copied text and images are written to the clipboard given by <code>selection-clipboard</code>, the same setting that governs mouse selection. Its default value, <code>primary</code>, selects the X PRIMARY selection, pasted with the middle mouse button; the value <code>clipboard</code> selects the CLIPBOARD selection, pasted with <code>Ctrl+V</code>:</p>
+<pre tabindex="0"><code>set selection-clipboard clipboard
+</code></pre><p>The caret colour is set with <code>visual-caret-color</code>. The selection and the selected image use <code>highlight-color</code>, and the labels use <code>highlight-active-color</code> and <code>highlight-fg</code>, so that visual mode follows an existing colour scheme. <code>visual-flash-duration</code> sets the duration of the copy highlight in milliseconds (150 by default); the value 0 disables it.</p>
+<p>Visual mode has its own key bindings, so keys such as <code>s</code> and <code>f</code> retain their meaning in normal mode. All bindings can be changed with <code>map [visual]</code> in <code>zathurarc</code>. The complete list of keys and shortcut functions is documented in the <code>zathura(1)</code> and <code>zathurarc(5)</code> manual pages.</p>
+<h2 id="availability"id="availability"
+>Availability<button 
+    type="button" 
+    class="anchor" 
+    data-title="Copy link to clipboard" 
+    aria-label="Copy link to clipboard"
+    onclick="navigator.clipboard.writeText(location.origin + location.pathname + '#availability');
+    const toast = document.createElement('div');
+    toast.className = 'toast-notification';
+    toast.textContent = '✓ Link copied';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.classList.add('show'), 10);
+    setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 2000);"
+>
+    <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 96 960 960" width="1em">
+        <path d="M450 776H280q-83 0-141.5-58.5T80 576q0-83 58.5-141.5T280 376h170v60H280q-58.333 0-99.167 40.765-40.833 40.764-40.833 99Q140 634 180.833 675q40.834 41 99.167 41h170v60ZM325 606v-60h310v60H325Zm185 170v-60h170q58.333 0 99.167-40.765 40.833-40.764 40.833-99Q820 518 779.167 477 738.333 436 680 436H510v-60h170q83 0 141.5 58.5T880 576q0 83-58.5 141.5T680 776H510Z"/>
+    </svg>
+</button>
+</h2><p>Visual mode is part of Zathura 2026.12.22, together with the releases of the Poppler, MuPDF and DjVu plugins of the same date. Because of the change in binary interface, Zathura and the document plugin must be updated together. Where a distribution does not yet package these versions, both can be built from source with Meson. Zathura is open source, and <a href="https://github.com/pwmt/zathura" target="_blank">contributions</a> are welcome.</p>
+
+    </div>
+    
+    
+        
+        
+    
+        
+        
+    
+        
+        
+    
+
+    <footer class="note-footer">
+        <div class="note-footer-nav">
+            <a href="/article/" class="note-footer-link">&larr; All articles</a>
+            
+        </div>
+    </footer>
+
+</article>
+
+
+
+        </div><script type="text/javascript" src="/js/jquery.min.js"></script>
+<script src="/js/isotope.pkgd.min.js"></script>
+<script src="/js/dark.js"></script>
+<script src="/js/lightbox.js"></script>
+<script src="/js/isotope.js"></script>
+
+</body>
+</html>
